@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "open_grant_navigator",
+  "front_man": "grant_navigator_assistant",
+  "available": false,
+  "reason": "Static open-web bundle; no server-side MCP facade required."
+}

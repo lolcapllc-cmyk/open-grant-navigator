@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "network": "open_grant_navigator",
+  "front_man": "grant_navigator_assistant",
+  "manifest": "./agent-manifest.json"
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open Grant &amp; Bounty Navigator — Open Agentic Web</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <p class="eyebrow">Open Agentic Web MVP · Zero-Cost USD Opportunities</p>
+        <h1>Open Grant &amp; Bounty Navigator</h1>
+        <p class="subtitle">
+          Discover, audit, and shortlist active open-source bounties, security patch rewards, and cash hackathons with transparent payout rails and AI-policy verification.
+        </p>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="panel">
+        <div class="filters">
+          <label>
+            Category
+            <select id="filter-category">
+              <option value="ALL">All Categories</option>
+              <option value="Cash Hackathon">Cash Hackathon</option>
+              <option value="Paid OSS Issues">Paid OSS Issues</option>
+              <option value="Corporate OSS Bounty">Corporate OSS Bounty</option>
+              <option value="Security Hardening">Security Hardening</option>
+            </select>
+          </label>
+          <label>
+            Min Max-Reward (USD)
+            <input id="filter-min-usd" type="number" min="0" step="50" value="0" />
+          </label>
+          <label>
+            Tech Stack
+            <input id="filter-stack" type="text" placeholder="e.g. TypeScript, Python" />
+          </label>
+        </div>
+        <div id="opportunity-list" class="grid"></div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Shortlist</h2>
+          <ul id="shortlist-panel" class="shortlist"></ul>
+        </section>
+        <section class="panel">
+          <h2>Submission Checklists</h2>
+          <div id="draft-panel"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="container panel assistant-section">
+      <h2>Agentic Web Assistant</h2>
+      <p id="assistant-status" class="meta">Loading browser agent runtime…</p>
+      <div id="agent-app"></div>
+    </section>
+  </body>
+</html>

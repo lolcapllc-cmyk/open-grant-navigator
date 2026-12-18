@@ -1,0 +1,80 @@
+{
+  "brand": "Open Grant & Bounty Navigator",
+  "networks": [
+    {
+      "name": "open_grant_navigator",
+      "front_man": "grant_navigator_assistant",
+      "hocon": "./open_grant_navigator.network.json",
+      "description": "Discover, filter, audit, and shortlist active open-source bounties, security patch rewards, and cash hackathons with AI-policy and payout-rail verification.",
+      "tags": [
+        "agentified-website",
+        "open-source",
+        "bounties",
+        "grants"
+      ],
+      "sample_queries": [
+        "Which active opportunities pay at least $50 USD via Stripe or PayPal with AI permitted?",
+        "Filter opportunities for TypeScript or Python with low competition.",
+        "Add the Open Agentic Web Challenge and Opire to my shortlist.",
+        "Generate a submission checklist for my shortlisted opportunities."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Operates self-contained on page-local actions and public manifest data."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "open_grant_navigator",
+    "front_man": "grant_navigator_assistant",
+    "available": false,
+    "reason": "Static open-web bundle; no server-side MCP facade required."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "open_grant_navigator",
+        "front_man": "grant_navigator_assistant",
+        "aliases": [
+          "open_grant_navigator",
+          "grant_navigator_assistant"
+        ],
+        "url": "open_grant_navigator"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_catalog_state",
+      "filter_opportunities",
+      "add_to_shortlist",
+      "generate_proposal_draft"
+    ]
+  }
+}
