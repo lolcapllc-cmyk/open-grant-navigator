@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { App } from "../script.js";
-import { registerSiteActions } from "../site-actions.js";
+import { registerActions } from "../site-actions.js";
 
 const registered = new Map();
-registerSiteActions({
+registerActions({
   register(def) {
     registered.set(def.name, def);
   }

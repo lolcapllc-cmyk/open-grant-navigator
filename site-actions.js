@@ -78,6 +78,6 @@ class SiteActions {
   }
 }
 
-export function registerSiteActions(actions) {
+export function registerActions(actions) {
   SiteActions.registerActions(actions);
 }
