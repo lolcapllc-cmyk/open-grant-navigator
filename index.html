@@ -60,7 +60,17 @@
     <section class="container panel assistant-section">
       <h2>Agentic Web Assistant</h2>
       <p id="assistant-status" class="meta">Loading browser agent runtime…</p>
-      <div id="agent-app"></div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-tools">
+          <div data-ns-slot="agents"></div>
+          <details class="assistant-settings">
+            <summary>AI model settings</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+        </div>
+        <div data-ns-slot="chat"></div>
+      </div>
     </section>
   </body>
 </html>
