@@ -69,7 +69,7 @@
   },
   "actions": {
     "version": 1,
-    "module": "./site-actions.js",
+    "module": "./site-actions.js?v=3",
     "agentTools": [
       "get_catalog_state",
       "filter_opportunities",
